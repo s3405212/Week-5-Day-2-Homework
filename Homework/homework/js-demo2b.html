@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>  
+<title>My Second Web Page</title>
+
+<link rel="stylesheet" href="demo.css">
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function() {
+       $("#btn").click(function(event){
+
+           // Step 1: 建立 table 結構
+           $('table').append('<caption></caption>');
+           $('table').append('<thead><tr id="showheading"><th></th><th></th><th></th><th></th><th></th></tr></thead>');
+           $('table').append('<tbody><tr id="showcalories"><td></td><td></td><td></td><td></td><td></td></tr><tr id="showfat"><td></td><td></td><td></td><td></td><td></td></tr></tbody>');
+           $('table').append('<tfoot><tr id="showven"><td></td><td></td><td></td><td></td><td></td></tr></tfoot>');
+
+           // Step 2: 讀取 data.json 並填入資料
+           $.getJSON('data.json', function(d) {
+               $('caption').text(d.title);
+
+               $('#showheading th:nth-child(1)').text(d.heading);
+               $('#showheading th:nth-child(2)').text(d.head1);
+               $('#showheading th:nth-child(3)').text(d.head2);
+               $('#showheading th:nth-child(4)').text(d.head3);
+               $('#showheading th:nth-child(5)').text(d.head4);
+
+               $('#showcalories td:nth-child(1)').text(d.subheadcal);
+               $('#showcalories td:nth-child(2)').text(d.cal1);
+               $('#showcalories td:nth-child(3)').text(d.cal2);
+               $('#showcalories td:nth-child(4)').text(d.cal3);
+               $('#showcalories td:nth-child(5)').text(d.cal4);
+
+               $('#showfat td:nth-child(1)').text(d.subheadfat);
+               $('#showfat td:nth-child(2)').text(d.fat1);
+               $('#showfat td:nth-child(3)').text(d.fat2);
+               $('#showfat td:nth-child(4)').text(d.fat3);
+               $('#showfat td:nth-child(5)').text(d.fat4);
+
+               $('#showven td:nth-child(1)').text(d.subheadven);
+               $('#showven td:nth-child(2)').text(d.ven1);
+               $('#showven td:nth-child(3)').text(d.ven2);
+               $('#showven td:nth-child(4)').text(d.ven3);
+               $('#showven td:nth-child(5)').text(d.ven4);
+           });
+
+       });
+    });
+ </script>
+</head> 	
+<body>
+
+<div id="container">
+
+<header>My Web Site Brand</header>
+<nav>
+    <ul>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Gallery</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+</nav>
+
+<main>
+  <h1>My Second Heading</h1>
+  <p>My Second paragraph.</p>
+
+  <table></table>
+
+  <input type="button" id="btn" value="Load Data" style="margin-top:20px;" />
+</main>
+
+<footer>&copy; Copyright 2020</footer>
+
+</div>
+
+</body>
+</html>
